@@ -1,0 +1,14 @@
+services:
+  dosy:
+    build: .
+    container_name: dosy
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "8090:8000"
+    environment:
+      - DOSY_TZ=Europe/Stockholm
+      - DOSY_LOGOUT_URL=https://auth.domain.com/logout
+    volumes:
+      - ./data:/data:Z
+      - ./users.toml:/app/users.toml:ro,Z

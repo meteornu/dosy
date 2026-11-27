@@ -1,0 +1,14 @@
+# Dosy users: copy to users.toml. Edits apply immediately, no restart needed.
+# Login is handled by tinyauth in front of the app; everyone listed here shows on the overview.
+
+[[users]]
+id = "alex"
+name = "Alex"
+emoji = "🦊"
+color = "#ffb057"
+
+[[users]]
+id = "sam"
+name = "Sam"
+emoji = "🌸"
+color = "#ff8fb8"

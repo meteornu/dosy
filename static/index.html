@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dosy</title>
+  <meta name="theme-color" content="#7c5cff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dosy">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="favicon.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Overview: everyone's status today -->
+  <section id="overview" hidden>
+    <h1 class="logo">Dosy <span>💊</span></h1>
+    <p id="ov-date" class="muted"></p>
+    <div id="banner" class="banner"></div>
+    <div id="people" class="people"></div>
+    <footer class="bottom-bar">
+      <label class="switch-row">
+        <input id="notify" type="checkbox" role="switch">
+        <span class="switch" aria-hidden="true"></span>
+        <span class="switch-text">
+          <span>Notifications</span>
+          <span id="notify-who" class="small muted"></span>
+        </span>
+      </label>
+      <a id="logout" class="link" hidden>Log out</a>
+    </footer>
+  </section>
+
+  <!-- Who should this phone get reminders for? -->
+  <dialog id="notify-dialog">
+    <form method="dialog">
+      <h2>Remind who?</h2>
+      <p id="notify-info" class="muted small"></p>
+      <div id="notify-people" class="pick"></div>
+      <p id="notify-error" class="error small"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="link">Cancel</button>
+        <button id="notify-save" class="btn">Turn on</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Main -->
+  <main id="app" hidden>
+    <header class="top">
+      <a id="back" class="chip" href="#">← Everyone</a>
+      <div id="streak" class="chip streak"></div>
+    </header>
+
+    <section class="hero">
+      <h1 id="who" class="who-line"></h1>
+      <p id="date" class="muted"></p>
+      <button id="big" class="big" aria-live="polite">
+        <span class="big-emoji">💊</span>
+        <span class="big-label">Took them!</span>
+      </button>
+      <p id="sub" class="sub"></p>
+      <button id="undo" class="link" hidden>Undo</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Today's medicines</h2>
+        <button id="edit" class="link">Edit</button>
+      </div>
+      <ul id="meds" class="meds"></ul>
+      <form id="add" class="add" hidden>
+        <input id="add-name" maxlength="60" placeholder="Add medicine, e.g. Vitamin D" autocomplete="off">
+        <button class="btn">Add</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>History</h2>
+        <span id="best" class="muted small"></span>
+      </div>
+      <div class="cal-head"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div id="cal" class="cal"></div>
+      <div class="legend small muted">
+        <span><i class="c-done"></i>Taken</span><span><i class="c-partial"></i>Partly</span><span><i class="c-missed"></i>Missed</span>
+      </div>
+      <p class="small muted cal-hint">Forgot to tick a day? Tap it to fill it in.</p>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Runtime data: SQLite database and the VAPID private key
+data/
+backups/
+# Real users live only on the server; see users.example.toml
+users.toml
+__pycache__/
