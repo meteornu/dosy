@@ -162,16 +162,21 @@ def history(states):
 
 
 def build_index():
-    """index.html with a content hash on the CSS/JS links, so a changed file is always refetched."""
+    """index.html with a content hash on the CSS/JS links, so a changed file is always refetched.
+    Also returns a version for the whole frontend, so open pages can tell they're outdated."""
     html = open(os.path.join(app.static_folder, "index.html"), encoding="utf-8").read()
+    digests = []
     for name in ("style.css", "app.js"):
         with open(os.path.join(app.static_folder, name), "rb") as f:
             digest = hashlib.sha256(f.read()).hexdigest()[:10]
+        digests.append(digest)
         html = html.replace(f'"{name}"', f'"{name}?v={digest}"')
-    return html
+    version = hashlib.sha256((html + "".join(digests)).encode()).hexdigest()[:10]
+    return html.replace("__VERSION__", version), version
 
 
-INDEX_HTML = build_index()  # static files are baked into the image, so once per start is enough
+# Static files are baked into the image, so once per start is enough.
+INDEX_HTML, VERSION = build_index()
 
 
 @app.get("/")
@@ -186,6 +191,8 @@ def cache_headers(resp):
         resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
     elif request.path in ("/sw.js", "/manifest.webmanifest"):
         resp.headers["Cache-Control"] = "no-cache"
+    if request.path.startswith("/api/"):
+        resp.headers["X-Dosy-Version"] = VERSION  # app.js reloads when this differs from its own
     return resp
 
 

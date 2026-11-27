@@ -12,9 +12,24 @@ async function api(path, options = {}) {
   // Login is handled by tinyauth in front of the app; an expired session gets a 401 here,
   // so reload to let tinyauth show its login page.
   if (res.status === 401) location.reload();
+  checkVersion(res.headers.get("X-Dosy-Version"));
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Something went wrong");
   return data;
+}
+
+// Phones keep the home-screen app alive for days; reload when the server has newer code.
+const myVersion = document.querySelector('meta[name="dosy-version"]').content;
+function checkVersion(serverVersion) {
+  if (!serverVersion || serverVersion === myVersion) return;
+  try {
+    // Only once per version, so a stale proxy cache can't cause a reload loop.
+    if (sessionStorage.getItem("dosy-reloaded") === serverVersion) return;
+    sessionStorage.setItem("dosy-reloaded", serverVersion);
+  } catch {
+    return;
+  }
+  location.reload();
 }
 
 function el(tag, attrs = {}, ...children) {
