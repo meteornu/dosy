@@ -6,3 +6,5 @@ users.toml
 __pycache__/
 # Local settings
 .env
+# Server-specific compose additions (e.g. Traefik labels)
+docker-compose.override.yml

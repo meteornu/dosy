@@ -18,6 +18,8 @@ docker compose up -d --build
 
 The app is then on `http://localhost:8090` (or whatever `DOSY_PORT` says).
 
+Server-specific additions such as Traefik labels and networks go in `docker-compose.override.yml`, which Compose merges in automatically and git ignores.
+
 Static files are baked into the image, so run `docker compose up -d --build` again after pulling changes.
 
 ## Configuration
