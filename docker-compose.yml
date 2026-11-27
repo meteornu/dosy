@@ -5,10 +5,11 @@ services:
     restart: unless-stopped
     user: "1000:1000"
     ports:
-      - "8090:8000"
-    environment:
-      - DOSY_TZ=Europe/Stockholm
-      - DOSY_LOGOUT_URL=https://auth.domain.com/logout
+      - "${DOSY_PORT:-8090}:8000"
+    # Settings and anything sensitive live in .env (not in git); see .env.example.
+    env_file:
+      - path: .env
+        required: false
     volumes:
       - ./data:/data:Z
       - ./users.toml:/app/users.toml:ro,Z

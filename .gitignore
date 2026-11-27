@@ -4,3 +4,5 @@ backups/
 # Real users live only on the server; see users.example.toml
 users.toml
 __pycache__/
+# Local settings
+.env
